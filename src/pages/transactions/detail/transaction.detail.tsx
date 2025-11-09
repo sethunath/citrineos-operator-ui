@@ -38,6 +38,7 @@ import { renderEnumSelectOptions } from '@util/renderUtil';
 import { BaseDtoProps } from '@citrineos/base';
 import { ITransactionDto } from '@citrineos/base';
 import { IMeterValueDto, MeterValueDtoProps } from '@citrineos/base';
+import { TransactionMeterValuesList } from './transaction.meter.values.list';
 
 enum ChartType {
   POWER = 'Power Over Time',
@@ -233,6 +234,19 @@ export const TransactionDetail = () => {
           }}
         >
           <TransactionEventsList transactionDatabaseId={transaction.id} />{' '}
+        </CanAccess>
+      ),
+    },
+    {
+      key: '4',
+      label: 'Meter Values List',
+      children: (
+        <CanAccess
+          resource={ResourceType.METER_VALUES}
+          action={ActionType.LIST}
+          fallback={<AccessDeniedFallback />}
+        >
+          <TransactionMeterValuesList transactionDatabaseId={transaction.id} />
         </CanAccess>
       ),
     },
